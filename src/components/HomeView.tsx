@@ -1,8 +1,9 @@
-import { ArrowRight, CalendarCheck2, Clock, Disc3, Play, ShieldCheck } from 'lucide-react';
+import { ArrowRight, CalendarCheck2, Disc3, Play, ShieldCheck } from 'lucide-react';
 import { GAMES, REWARD_NOTICE_TEXT } from '../data/games';
+import { GameArtwork } from './GameArtwork';
 import { ShareCard } from './ShareCard';
 
-export type TabKey = 'home' | 'bonus' | 'spin' | 'leaderboard';
+export type TabKey = 'home' | 'bonus' | 'spin' | 'recharge' | 'leaderboard';
 
 interface HomeViewProps {
   playerName: string;
@@ -11,6 +12,7 @@ interface HomeViewProps {
   streakCount: number;
   onNavigate: (tab: TabKey) => void;
   onCopied: () => void;
+  onShareFeedback: (message: string, tone?: 'success' | 'info' | 'coin') => void;
   onTap: () => void;
 }
 
@@ -21,6 +23,7 @@ export function HomeView({
   streakCount,
   onNavigate,
   onCopied,
+  onShareFeedback,
   onTap,
 }: HomeViewProps) {
   const greetingName = playerName.trim();
@@ -104,98 +107,95 @@ export function HomeView({
         </div>
       </section>
 
-      {/* Big Game Cards Grid */}
-      <section aria-label="Games library" className="space-y-3.5">
+      {/* Big 3D-Illustrated Game Cards Grid */}
+      <section aria-label="Games library" className="space-y-4">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="font-display text-lg font-bold tracking-tight text-white">
             Featured Games
           </h2>
           <span className="text-xs font-medium text-slate-400 tabular-nums">
-            5 live · 1 coming soon
+            6 live games
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {GAMES.map((game, index) => {
-            if (game.comingSoon) {
-              return (
-                <div
-                  key={game.id}
-                  aria-disabled="true"
-                  className="relative flex min-h-[188px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br from-[#232744] to-[#171a30] p-5 opacity-80 ring-1 ring-white/10 select-none"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/5 text-4xl grayscale">
-                      <span aria-hidden="true">{game.emoji}</span>
-                    </div>
-                    <span className="text-xs font-semibold text-slate-400">
-                      {game.genre} · Coming soon
-                    </span>
-                  </div>
-
-                  <div className="mt-4 space-y-1">
-                    <h3 className="font-display text-2xl font-extrabold tracking-tight text-slate-200">
-                      {game.title}
-                    </h3>
-                    <p className="text-sm leading-snug text-slate-400">{game.tagline}</p>
-                  </div>
-
-                  <div className="mt-4">
-                    <div className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl bg-white/10 px-4 py-2.5 text-sm font-bold text-slate-300">
-                      <Clock className="h-4 w-4" />
-                      <span>Coming Soon</span>
-                    </div>
-                  </div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {GAMES.map((game) => (
+            <a
+              key={game.id}
+              href={game.url}
+              onClick={onTap}
+              className={`card-shine gpu-layer group relative flex flex-col overflow-hidden rounded-[26px] bg-gradient-to-b ${game.cardDeckBg} shadow-[0_20px_38px_-14px_rgba(0,0,0,0.72)] ring-1 ring-inset ring-white/20 transition-transform duration-200 ease-out hover:-translate-y-1.5 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300`}
+            >
+              {/* 3D Illustrated Scene Stage */}
+              <div className="relative h-52 w-full overflow-hidden bg-slate-900">
+                <div className="gpu-layer h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.06]">
+                  <GameArtwork gameId={game.id} />
                 </div>
-              );
-            }
 
-            return (
-              <a
-                key={game.id}
-                href={game.url}
-                onClick={onTap}
-                className={`card-shine gpu-layer group relative flex min-h-[188px] flex-col justify-between overflow-hidden rounded-3xl bg-gradient-to-br ${game.gradient} p-5 shadow-xl ${game.accentGlow} ring-1 ring-white/20 transition-transform duration-200 ease-out hover:-translate-y-1 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-300`}
-              >
-                {/* Soft decorative radial highlight */}
+                {/* Glossy highlight sheen across the top */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute -top-10 -right-10 h-36 w-36 rounded-full bg-white/20 blur-2xl"
+                  className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-white/30 via-white/8 to-transparent"
+                />
+                {/* Curved glass reflection accent */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute -top-12 -left-10 h-28 w-[130%] -rotate-3 rounded-full bg-white/12 blur-md"
                 />
 
-                <div className="relative flex items-start justify-between gap-3">
-                  <div
-                    className="animate-float flex h-16 w-16 items-center justify-center rounded-2xl bg-black/20 text-4xl shadow-inner backdrop-blur-sm"
-                    style={{ animationDelay: `${index * 0.35}s` }}
-                  >
-                    <span aria-hidden="true">{game.emoji}</span>
-                  </div>
-                  <span className="text-xs font-semibold text-white/85 drop-shadow-sm">
-                    {game.genre}
-                  </span>
-                </div>
+                {/* Inner rim edge lighting */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 rounded-t-[26px] shadow-[inset_0_2px_12px_rgba(255,255,255,0.28)]"
+                />
 
-                <div className="relative mt-4 space-y-1">
-                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-white drop-shadow-sm">
+                {/* Soft bottom scrim blending illustration seamlessly into card deck */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/75 via-black/30 to-transparent"
+                />
+
+                {/* Category Badge */}
+                <div className="absolute top-3.5 right-3.5 rounded-full bg-black/50 px-3 py-1 text-[11px] font-bold tracking-wide text-white shadow-md ring-1 ring-white/25 backdrop-blur-md">
+                  {game.genre}
+                </div>
+              </div>
+
+              {/* Content & Glossy Play Button */}
+              <div className="relative flex flex-1 flex-col justify-between gap-4 p-5 pt-3.5">
+                {/* Subtle divider specular line */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-5 top-0 h-px bg-gradient-to-r from-transparent via-white/30 to-transparent"
+                />
+
+                <div className="space-y-1.5">
+                  <h3 className="font-display text-2xl font-extrabold tracking-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.65)]">
                     {game.title}
                   </h3>
-                  <p className="text-sm leading-snug font-medium text-white/90">
+                  <p className="text-sm leading-snug font-medium text-slate-200/90">
                     {game.tagline}
                   </p>
                 </div>
 
-                <div className="relative mt-4">
+                {/* Prominent Glossy Play Button */}
+                <div className="pt-0.5">
                   <span
-                    className={`inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-2xl px-5 py-2.5 text-sm font-extrabold shadow-lg shadow-black/15 transition-colors duration-150 ${game.buttonBg}`}
+                    className={`relative inline-flex min-h-[48px] w-full items-center justify-center gap-2 overflow-hidden rounded-2xl px-5 py-2.5 text-sm font-extrabold shadow-lg ring-1 ring-inset ring-white/40 transition-transform duration-150 ${game.buttonBg}`}
                   >
-                    <Play className="h-4 w-4 fill-current" />
-                    <span>Play</span>
-                    <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+                    {/* Top glossy bevel highlight on button */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-2 top-0.5 h-[44%] rounded-t-xl bg-gradient-to-b from-white/55 to-white/5"
+                    />
+                    <Play className="relative h-4 w-4 fill-current" />
+                    <span className="relative tracking-wide">Play</span>
+                    <ArrowRight className="relative h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                   </span>
                 </div>
-              </a>
-            );
-          })}
+              </div>
+            </a>
+          ))}
         </div>
       </section>
 
@@ -206,7 +206,7 @@ export function HomeView({
       </div>
 
       {/* Share Section */}
-      <ShareCard onCopied={onCopied} onTap={onTap} />
+      <ShareCard onCopied={onCopied} onShareFeedback={onShareFeedback} onTap={onTap} />
     </div>
   );
 }

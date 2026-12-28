@@ -7,6 +7,7 @@ export interface GameItem {
   url?: string;
   comingSoon?: boolean;
   gradient: string;
+  cardDeckBg: string;
   accentGlow: string;
   buttonBg: string;
 }
@@ -20,8 +21,9 @@ export const GAMES: GameItem[] = [
     genre: 'Arcade',
     url: 'https://www.playdrop.ai/@amber-panda-49492/phal-kato',
     gradient: 'from-rose-600 via-red-500 to-amber-500',
-    accentGlow: 'shadow-rose-600/25',
-    buttonBg: 'bg-white text-rose-700 hover:bg-rose-50',
+    cardDeckBg: 'from-[#3b0b1e] to-[#230612]',
+    accentGlow: 'shadow-rose-600/30',
+    buttonBg: 'bg-gradient-to-b from-rose-500 via-rose-600 to-red-800 text-white shadow-rose-700/45',
   },
   {
     id: 'ludo-khelo',
@@ -31,8 +33,9 @@ export const GAMES: GameItem[] = [
     genre: 'Board',
     url: 'https://www.playdrop.ai/@amber-panda-49492/ludo-khelo',
     gradient: 'from-emerald-600 via-teal-500 to-cyan-500',
-    accentGlow: 'shadow-emerald-600/25',
-    buttonBg: 'bg-white text-emerald-700 hover:bg-emerald-50',
+    cardDeckBg: 'from-[#072c26] to-[#041b17]',
+    accentGlow: 'shadow-emerald-600/30',
+    buttonBg: 'bg-gradient-to-b from-emerald-300 via-emerald-400 to-teal-500 text-slate-950 shadow-emerald-600/40',
   },
   {
     id: 'sheep-battle',
@@ -42,8 +45,9 @@ export const GAMES: GameItem[] = [
     genre: 'Strategy',
     url: 'https://www.playdrop.ai/@amber-panda-49492/sheep-battle',
     gradient: 'from-sky-500 via-blue-600 to-indigo-600',
-    accentGlow: 'shadow-blue-600/25',
-    buttonBg: 'bg-white text-blue-700 hover:bg-blue-50',
+    cardDeckBg: 'from-[#0f2f1e] to-[#091c13]',
+    accentGlow: 'shadow-sky-500/30',
+    buttonBg: 'bg-gradient-to-b from-lime-300 via-green-400 to-emerald-500 text-slate-950 shadow-green-600/40',
   },
   {
     id: 'rang-dhamaka',
@@ -53,8 +57,9 @@ export const GAMES: GameItem[] = [
     genre: 'Puzzle',
     url: 'https://www.playdrop.ai/@amber-panda-49492/rang-dhamaka',
     gradient: 'from-fuchsia-600 via-pink-500 to-orange-400',
-    accentGlow: 'shadow-pink-600/25',
-    buttonBg: 'bg-white text-fuchsia-700 hover:bg-fuchsia-50',
+    cardDeckBg: 'from-[#280946] to-[#160528]',
+    accentGlow: 'shadow-fuchsia-600/30',
+    buttonBg: 'bg-gradient-to-b from-fuchsia-500 via-purple-600 to-indigo-800 text-white shadow-fuchsia-700/45',
   },
   {
     id: 'teer-paheli',
@@ -64,19 +69,21 @@ export const GAMES: GameItem[] = [
     genre: 'Puzzle',
     url: 'https://www.playdrop.ai/@amber-panda-49492/teer-paheli',
     gradient: 'from-amber-500 via-orange-600 to-red-600',
-    accentGlow: 'shadow-orange-600/25',
-    buttonBg: 'bg-white text-orange-700 hover:bg-orange-50',
+    cardDeckBg: 'from-[#361509] to-[#1d0b05]',
+    accentGlow: 'shadow-orange-600/30',
+    buttonBg: 'bg-gradient-to-b from-yellow-300 via-amber-400 to-orange-500 text-slate-950 shadow-amber-600/40',
   },
   {
     id: 'cricket',
     title: 'Cricket',
     emoji: '🏏',
-    tagline: 'Stadium showdown is warming up. Launching soon!',
+    tagline: 'Swing big, smash sixes, and chase down the winning target.',
     genre: 'Sports',
-    comingSoon: true,
-    gradient: 'from-slate-700 via-slate-800 to-slate-900',
-    accentGlow: 'shadow-none',
-    buttonBg: 'bg-slate-700/80 text-slate-300',
+    url: 'https://www.playdrop.ai/@amber-panda-49492/chhakka-maro',
+    gradient: 'from-lime-500 via-emerald-600 to-teal-700',
+    cardDeckBg: 'from-[#07292a] to-[#05181c]',
+    accentGlow: 'shadow-teal-500/30',
+    buttonBg: 'bg-gradient-to-b from-sky-300 via-cyan-400 to-teal-400 text-slate-950 shadow-cyan-600/40',
   },
 ];
 
@@ -133,11 +140,54 @@ export const SAMPLE_LEADERBOARD: LeaderboardSample[] = [
   { id: 'sample-7', name: 'Kabir T.', coins: 275, avatar: '🦉', note: 'Sample' },
 ];
 
-export const WHATSAPP_SHARE_TEXT =
-  '🎮 Play Game Adda — Fruit Cut, Ludo Khelo, Sheep Battle, Rang Dhamaka & Teer Paheli, all in one place! Earn daily coins and spin the wheel!';
-
-export function getWhatsAppShareUrl(): string {
-  return `https://wa.me/?text=${encodeURIComponent(WHATSAPP_SHARE_TEXT)}`;
+export interface RechargeTier {
+  id: string;
+  coinsRequired: number;
+  title: string;
+  rewardLabel: string;
+  emoji: string;
+  description: string;
+  gradient: string;
 }
 
-export const REWARD_NOTICE_TEXT = 'Coins will unlock recharge rewards soon';
+export const RECHARGE_TIERS: RechargeTier[] = [
+  {
+    id: 'tier-10',
+    coinsRequired: 1000,
+    title: '₹10 recharge',
+    rewardLabel: '₹10',
+    emoji: '⚡',
+    description: 'Starter mobile recharge tier for regular players.',
+    gradient: 'from-sky-500/25 via-blue-600/15 to-[#1a1e3a]',
+  },
+  {
+    id: 'tier-50',
+    coinsRequired: 5000,
+    title: '₹50 recharge',
+    rewardLabel: '₹50',
+    emoji: '🔥',
+    description: 'Popular top-up reward tier for active streaks.',
+    gradient: 'from-amber-500/25 via-orange-500/15 to-[#1a1e3a]',
+  },
+  {
+    id: 'tier-month',
+    coinsRequired: 20000,
+    title: 'Full month recharge',
+    rewardLabel: 'Full month',
+    emoji: '👑',
+    description: 'Grand milestone reward covering a full monthly pack.',
+    gradient: 'from-fuchsia-500/25 via-pink-500/15 to-[#1a1e3a]',
+  },
+];
+
+export const SHARE_APP_TITLE = 'Kamao Adda';
+
+export const WHATSAPP_SHARE_TEXT =
+  '🎮 Play Kamao Adda — Fruit Cut, Ludo Khelo, Sheep Battle, Rang Dhamaka, Teer Paheli & Cricket, all in one place! Earn daily coins and spin the wheel!';
+
+export function getWhatsAppShareUrl(url?: string): string {
+  const fullText = url ? `${WHATSAPP_SHARE_TEXT} ${url}` : WHATSAPP_SHARE_TEXT;
+  return `https://wa.me/?text=${encodeURIComponent(fullText)}`;
+}
+
+export const REWARD_NOTICE_TEXT = 'Recharge rewards starting soon - keep collecting coins';

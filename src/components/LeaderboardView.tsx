@@ -8,6 +8,7 @@ interface LeaderboardViewProps {
   coins: number;
   onSaveName: (name: string) => void;
   onCopied: () => void;
+  onShareFeedback: (message: string, tone?: 'success' | 'info' | 'coin') => void;
   onTap: () => void;
 }
 
@@ -24,6 +25,7 @@ export function LeaderboardView({
   coins,
   onSaveName,
   onCopied,
+  onShareFeedback,
   onTap,
 }: LeaderboardViewProps) {
   const [draftName, setDraftName] = useState(playerName);
@@ -193,7 +195,7 @@ export function LeaderboardView({
         <span>{REWARD_NOTICE_TEXT}.</span>
       </div>
 
-      <ShareCard onCopied={onCopied} onTap={onTap} />
+      <ShareCard onCopied={onCopied} onShareFeedback={onShareFeedback} onTap={onTap} />
     </div>
   );
 }

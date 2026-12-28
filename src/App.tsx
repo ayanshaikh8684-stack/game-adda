@@ -8,6 +8,7 @@ import {
   CalendarCheck2,
   Disc3,
   Gamepad2,
+  Smartphone,
   Trophy,
   Volume2,
   VolumeX,
@@ -16,6 +17,7 @@ import { ConfettiCanvas } from './components/ConfettiCanvas';
 import { DailyBonusView } from './components/DailyBonusView';
 import { HomeView, type TabKey } from './components/HomeView';
 import { LeaderboardView } from './components/LeaderboardView';
+import { RechargeView } from './components/RechargeView';
 import { SpinWheelView } from './components/SpinWheelView';
 import { Toast, type ToastMessage } from './components/Toast';
 import {
@@ -35,6 +37,7 @@ const NAV_ITEMS: { key: TabKey; label: string; icon: typeof Gamepad2 }[] = [
   { key: 'home', label: 'Home', icon: Gamepad2 },
   { key: 'bonus', label: 'Daily Bonus', icon: CalendarCheck2 },
   { key: 'spin', label: 'Spin', icon: Disc3 },
+  { key: 'recharge', label: 'Recharge', icon: Smartphone },
   { key: 'leaderboard', label: 'Leaderboard', icon: Trophy },
 ];
 
@@ -166,8 +169,15 @@ export default function App() {
   }, []);
 
   const handleCopiedLink = useCallback(() => {
-    showToast('Invite link copied!', 'success');
+    showToast('Link copied!', 'success');
   }, [showToast]);
+
+  const handleShareFeedback = useCallback(
+    (message: string, tone: ToastMessage['tone'] = 'info') => {
+      showToast(message, tone);
+    },
+    [showToast]
+  );
 
   const claimedToday = hasClaimedToday(state);
   const spunToday = hasSpunToday(state);
@@ -198,7 +208,7 @@ export default function App() {
             </span>
             <div className="min-w-0">
               <div className="truncate font-display text-lg font-extrabold tracking-tight text-white sm:text-xl leading-tight">
-                Game Adda
+                Kamao Adda
               </div>
               {state.playerName.trim() && (
                 <div className="truncate text-[11px] font-semibold text-amber-200/85 leading-tight">
@@ -254,6 +264,7 @@ export default function App() {
             streakCount={activeStreak}
             onNavigate={handleNavigate}
             onCopied={handleCopiedLink}
+            onShareFeedback={handleShareFeedback}
             onTap={handleTap}
           />
         )}
@@ -278,12 +289,21 @@ export default function App() {
           />
         )}
 
+        {activeTab === 'recharge' && (
+          <RechargeView
+            coins={state.coins}
+            onTierTap={handleShareFeedback}
+            onTap={handleTap}
+          />
+        )}
+
         {activeTab === 'leaderboard' && (
           <LeaderboardView
             playerName={state.playerName}
             coins={state.coins}
             onSaveName={handleSavePlayerName}
             onCopied={handleCopiedLink}
+            onShareFeedback={handleShareFeedback}
             onTap={handleTap}
           />
         )}
@@ -294,7 +314,7 @@ export default function App() {
         aria-label="Primary navigation"
         className="fixed bottom-0 left-0 right-0 z-40 border-t border-white/10 bg-[#0f1123]/92 backdrop-blur-lg pb-safe"
       >
-        <div className="mx-auto grid h-16 max-w-5xl grid-cols-4 items-center px-2">
+        <div className="mx-auto grid h-16 max-w-5xl grid-cols-5 items-center px-1 sm:px-2">
           {NAV_ITEMS.map(({ key, label, icon: Icon }) => {
             const isActive = activeTab === key;
             const showRewardDot =
@@ -329,7 +349,7 @@ export default function App() {
                     />
                   )}
                 </div>
-                <span className="truncate max-w-full text-[11px] font-bold tracking-tight whitespace-nowrap">
+                <span className="truncate max-w-full text-[10px] sm:text-[11px] font-bold tracking-tight whitespace-nowrap">
                   {label}
                 </span>
               </button>

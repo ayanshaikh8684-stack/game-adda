@@ -1,8 +1,16 @@
 import { useState } from 'react';
-import { Check, Copy, MessageCircle, Share2 } from 'lucide-react';
-import { getWhatsAppShareUrl, SHARE_APP_TITLE, WHATSAPP_SHARE_TEXT } from '../data/games';
+import { Check, Copy, Gift, MessageCircle, Share2 } from 'lucide-react';
+import {
+  getWhatsAppShareUrl,
+  PUBLIC_HUB_URL,
+  SHARE_APP_TITLE,
+  SHARE_REWARD_COINS,
+  WHATSAPP_SHARE_TEXT,
+} from '../data/games';
 
 interface ShareCardProps {
+  shareRewardClaimed: boolean;
+  onClaimShareReward: () => boolean; // returns true if +50 coins were newly awarded
   onCopied: () => void;
   onShareFeedback: (message: string, tone?: 'success' | 'info' | 'coin') => void;
   onTap: () => void;
@@ -40,41 +48,54 @@ async function copyTextSafely(text: string): Promise<boolean> {
   }
 }
 
-export function ShareCard({ onCopied, onShareFeedback, onTap }: ShareCardProps) {
+export function ShareCard({
+  shareRewardClaimed,
+  onClaimShareReward,
+  onCopied,
+  onShareFeedback,
+  onTap,
+}: ShareCardProps) {
   const [copied, setCopied] = useState(false);
   const [sharedFlash, setSharedFlash] = useState(false);
 
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : '';
-  const inviteWithLink = currentUrl ? `${WHATSAPP_SHARE_TEXT}\n${currentUrl}` : WHATSAPP_SHARE_TEXT;
+  const whatsappUrl = getWhatsAppShareUrl();
 
-  const triggerCopiedState = () => {
+  const flashCopied = () => {
     setCopied(true);
-    onCopied();
     window.setTimeout(() => setCopied(false), 2400);
   };
 
   const handleCopyLink = async () => {
     onTap();
-    const ok = await copyTextSafely(inviteWithLink);
+    const ok = await copyTextSafely(WHATSAPP_SHARE_TEXT);
+    const awarded = onClaimShareReward();
+
     if (ok) {
-      triggerCopiedState();
-    } else {
-      onShareFeedback('Could not copy automatically — please use WhatsApp share.', 'info');
+      flashCopied();
+      if (!awarded) {
+        onCopied();
+      }
+    } else if (!awarded) {
+      onShareFeedback('Share reward already claimed today', 'info');
     }
   };
 
   const handleNativeShare = async () => {
     onTap();
+    let awarded = false;
 
     if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
       try {
         await navigator.share({
           title: SHARE_APP_TITLE,
           text: WHATSAPP_SHARE_TEXT,
-          url: currentUrl,
+          url: PUBLIC_HUB_URL,
         });
+        awarded = onClaimShareReward();
         setSharedFlash(true);
-        onShareFeedback('Thanks for sharing Kamao Adda!', 'success');
+        if (!awarded) {
+          onShareFeedback('Share reward already claimed today', 'info');
+        }
         window.setTimeout(() => setSharedFlash(false), 2000);
         return;
       } catch (err) {
@@ -86,17 +107,24 @@ export function ShareCard({ onCopied, onShareFeedback, onTap }: ShareCardProps) 
       }
     }
 
-    const ok = await copyTextSafely(inviteWithLink);
+    const ok = await copyTextSafely(WHATSAPP_SHARE_TEXT);
+    awarded = onClaimShareReward();
     if (ok) {
-      triggerCopiedState();
-    } else {
-      onShareFeedback('Share is unavailable here — try WhatsApp instead.', 'info');
+      flashCopied();
+      if (!awarded) {
+        onCopied();
+      }
+    } else if (!awarded) {
+      onShareFeedback('Share reward already claimed today', 'info');
     }
   };
 
   const handleWhatsAppClick = () => {
     onTap();
-    onShareFeedback('Opening WhatsApp invite...', 'success');
+    const awarded = onClaimShareReward();
+    if (!awarded) {
+      onShareFeedback('Share reward already claimed today', 'info');
+    }
   };
 
   return (
@@ -105,13 +133,36 @@ export function ShareCard({ onCopied, onShareFeedback, onTap }: ShareCardProps) 
       className="rounded-3xl bg-gradient-to-br from-[#1f2448] to-[#171a36] p-5 shadow-xl shadow-black/25 ring-1 ring-white/10"
     >
       <div className="space-y-4">
-        <div className="space-y-1">
-          <h3 className="font-display text-lg font-bold tracking-tight text-white">
-            Invite friends to Kamao Adda
-          </h3>
-          <p className="text-sm text-slate-300">
-            Share all 6 games with your squad using Share, Copy Link, or WhatsApp.
-          </p>
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="space-y-1">
+            <h3 className="font-display text-lg font-bold tracking-tight text-white">
+              Invite friends to Kamao Adda
+            </h3>
+            <p className="text-sm text-slate-300">
+              Share all 6 games with your squad using Share, Copy Link, or WhatsApp.
+            </p>
+          </div>
+
+          {/* Daily Share Reward Highlight */}
+          <div
+            className={`inline-flex shrink-0 items-center gap-2 self-start rounded-2xl px-3.5 py-2 text-xs font-extrabold sm:self-center ${
+              shareRewardClaimed
+                ? 'bg-emerald-500/18 text-emerald-200 ring-1 ring-emerald-400/40'
+                : 'bg-amber-400/18 text-amber-200 ring-1 ring-amber-400/45'
+            }`}
+          >
+            {shareRewardClaimed ? (
+              <>
+                <Check className="h-4 w-4 shrink-0 text-emerald-300" strokeWidth={2.8} />
+                <span>Claimed +{SHARE_REWARD_COINS} today</span>
+              </>
+            ) : (
+              <>
+                <Gift className="h-4 w-4 shrink-0 text-amber-300" />
+                <span>Share &amp; earn {SHARE_REWARD_COINS} coins daily</span>
+              </>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -153,9 +204,11 @@ export function ShareCard({ onCopied, onShareFeedback, onTap }: ShareCardProps) 
             )}
           </button>
 
-          {/* 3. WhatsApp Share link */}
+          {/* 3. WhatsApp Share link escaping iframe via target="_top" */}
           <a
-            href={getWhatsAppShareUrl(currentUrl)}
+            href={whatsappUrl}
+            target="_top"
+            rel="noopener noreferrer"
             onClick={handleWhatsAppClick}
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl bg-emerald-500 px-4 py-2.5 text-sm font-extrabold text-slate-950 shadow-lg shadow-emerald-500/20 transition-transform duration-150 hover:bg-emerald-400 active:scale-[0.97] whitespace-nowrap"
           >

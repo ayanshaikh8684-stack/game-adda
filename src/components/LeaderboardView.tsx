@@ -6,6 +6,8 @@ import { ShareCard } from './ShareCard';
 interface LeaderboardViewProps {
   playerName: string;
   coins: number;
+  shareRewardClaimed: boolean;
+  onClaimShareReward: () => boolean;
   onSaveName: (name: string) => void;
   onCopied: () => void;
   onShareFeedback: (message: string, tone?: 'success' | 'info' | 'coin') => void;
@@ -23,6 +25,8 @@ interface RankRow {
 export function LeaderboardView({
   playerName,
   coins,
+  shareRewardClaimed,
+  onClaimShareReward,
   onSaveName,
   onCopied,
   onShareFeedback,
@@ -195,7 +199,13 @@ export function LeaderboardView({
         <span>{REWARD_NOTICE_TEXT}.</span>
       </div>
 
-      <ShareCard onCopied={onCopied} onShareFeedback={onShareFeedback} onTap={onTap} />
+      <ShareCard
+        shareRewardClaimed={shareRewardClaimed}
+        onClaimShareReward={onClaimShareReward}
+        onCopied={onCopied}
+        onShareFeedback={onShareFeedback}
+        onTap={onTap}
+      />
     </div>
   );
 }

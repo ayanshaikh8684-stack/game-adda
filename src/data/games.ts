@@ -140,7 +140,7 @@ export const SAMPLE_LEADERBOARD: LeaderboardSample[] = [
   { id: 'sample-7', name: 'Kabir T.', coins: 275, avatar: '🦉', note: 'Sample' },
 ];
 
-export interface RechargeTier {
+export interface WithdrawTier {
   id: string;
   coinsRequired: number;
   title: string;
@@ -150,44 +150,45 @@ export interface RechargeTier {
   gradient: string;
 }
 
-export const RECHARGE_TIERS: RechargeTier[] = [
+export const WITHDRAW_TIERS: WithdrawTier[] = [
   {
     id: 'tier-10',
-    coinsRequired: 1000,
-    title: '₹10 recharge',
+    coinsRequired: 5000,
+    title: '₹10 UPI',
     rewardLabel: '₹10',
     emoji: '⚡',
-    description: 'Starter mobile recharge tier for regular players.',
+    description: 'First milestone for direct UPI payout rewards.',
     gradient: 'from-sky-500/25 via-blue-600/15 to-[#1a1e3a]',
   },
   {
     id: 'tier-50',
-    coinsRequired: 5000,
-    title: '₹50 recharge',
+    coinsRequired: 20000,
+    title: '₹50 UPI',
     rewardLabel: '₹50',
     emoji: '🔥',
-    description: 'Popular top-up reward tier for active streaks.',
+    description: 'Mid-tier milestone for consistent daily players.',
     gradient: 'from-amber-500/25 via-orange-500/15 to-[#1a1e3a]',
   },
   {
-    id: 'tier-month',
-    coinsRequired: 20000,
-    title: 'Full month recharge',
-    rewardLabel: 'Full month',
+    id: 'tier-150',
+    coinsRequired: 50000,
+    title: '₹150 UPI',
+    rewardLabel: '₹150',
     emoji: '👑',
-    description: 'Grand milestone reward covering a full monthly pack.',
+    description: 'Grand milestone reward for top coin collectors.',
     gradient: 'from-fuchsia-500/25 via-pink-500/15 to-[#1a1e3a]',
   },
 ];
 
 export const SHARE_APP_TITLE = 'Kamao Adda';
+export const PUBLIC_HUB_URL = 'https://www.playdrop.ai/@amber-panda-49492/game-adda';
+export const SHARE_REWARD_COINS = 50;
 
 export const WHATSAPP_SHARE_TEXT =
-  '🎮 Play Kamao Adda — Fruit Cut, Ludo Khelo, Sheep Battle, Rang Dhamaka, Teer Paheli & Cricket, all in one place! Earn daily coins and spin the wheel!';
+  `🎮 Play Kamao Adda — 6 free games, daily coins & UPI withdrawal rewards! 👉 ${PUBLIC_HUB_URL}`;
 
-export function getWhatsAppShareUrl(url?: string): string {
-  const fullText = url ? `${WHATSAPP_SHARE_TEXT} ${url}` : WHATSAPP_SHARE_TEXT;
-  return `https://wa.me/?text=${encodeURIComponent(fullText)}`;
+export function getWhatsAppShareUrl(): string {
+  return `https://api.whatsapp.com/send?text=${encodeURIComponent(WHATSAPP_SHARE_TEXT)}`;
 }
 
-export const REWARD_NOTICE_TEXT = 'Recharge rewards starting soon - keep collecting coins';
+export const REWARD_NOTICE_TEXT = 'Withdrawals starting soon - keep collecting coins';

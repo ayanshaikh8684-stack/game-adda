@@ -8,27 +8,33 @@ import {
   CalendarCheck2,
   Disc3,
   Gamepad2,
-  Smartphone,
   Trophy,
   Volume2,
   VolumeX,
+  Wallet,
 } from 'lucide-react';
 import { ConfettiCanvas } from './components/ConfettiCanvas';
 import { DailyBonusView } from './components/DailyBonusView';
 import { HomeView, type TabKey } from './components/HomeView';
 import { LeaderboardView } from './components/LeaderboardView';
-import { RechargeView } from './components/RechargeView';
 import { SpinWheelView } from './components/SpinWheelView';
 import { Toast, type ToastMessage } from './components/Toast';
+import { WithdrawView } from './components/WithdrawView';
+import { SHARE_REWARD_COINS } from './data/games';
 import {
   getCurrentActiveStreak,
   getEffectiveStreakDay,
   getLocalDateKey,
   getYesterdayDateKey,
+  hasClaimedShareRewardToday,
   hasClaimedToday,
   hasSpunToday,
+  loadLastShareRewardDate,
   loadPlayerState,
+  loadSavedUpiId,
+  saveLastShareRewardDate,
   savePlayerState,
+  saveUpiId,
   type PlayerState,
 } from './utils/storage';
 import { playCoinChime, playTapSound, playWinFanfare } from './utils/sound';
@@ -37,12 +43,16 @@ const NAV_ITEMS: { key: TabKey; label: string; icon: typeof Gamepad2 }[] = [
   { key: 'home', label: 'Home', icon: Gamepad2 },
   { key: 'bonus', label: 'Daily Bonus', icon: CalendarCheck2 },
   { key: 'spin', label: 'Spin', icon: Disc3 },
-  { key: 'recharge', label: 'Recharge', icon: Smartphone },
+  { key: 'withdraw', label: 'Withdraw', icon: Wallet },
   { key: 'leaderboard', label: 'Leaderboard', icon: Trophy },
 ];
 
 export default function App() {
   const [state, setState] = useState<PlayerState>(() => loadPlayerState());
+  const [lastShareRewardDate, setLastShareRewardDate] = useState<string | null>(() =>
+    loadLastShareRewardDate()
+  );
+  const [savedUpiId, setSavedUpiId] = useState<string>(() => loadSavedUpiId());
   const [activeTab, setActiveTab] = useState<TabKey>('home');
   const [confettiTrigger, setConfettiTrigger] = useState(0);
   const [toast, setToast] = useState<ToastMessage | null>(null);
@@ -50,6 +60,7 @@ export default function App() {
   const [, setDateTick] = useState(0); // forces refresh if window refocuses on a new day
 
   const toastTimerRef = useRef<number | null>(null);
+  const shareLockRef = useRef<string | null>(lastShareRewardDate);
 
   // Persist every change immediately to localStorage
   useEffect(() => {
@@ -179,8 +190,46 @@ export default function App() {
     [showToast]
   );
 
+  const handleClaimShareReward = useCallback((): boolean => {
+    const today = getLocalDateKey();
+    const storedDate = loadLastShareRewardDate();
+    if (shareLockRef.current === today || storedDate === today) {
+      return false;
+    }
+
+    shareLockRef.current = today;
+    saveLastShareRewardDate(today);
+    setLastShareRewardDate(today);
+
+    setState((prev) => {
+      const next = {
+        ...prev,
+        coins: prev.coins + SHARE_REWARD_COINS,
+      };
+      // Save synchronously so WhatsApp target="_top" navigation never drops the reward
+      savePlayerState(next);
+      return next;
+    });
+
+    setConfettiTrigger((n) => n + 1);
+    setCoinPopKey((n) => n + 1);
+    playCoinChime(state.soundEnabled);
+    showToast(`You earned ${SHARE_REWARD_COINS} coins for sharing!`, 'coin');
+    return true;
+  }, [showToast, state.soundEnabled]);
+
+  const handleSaveUpiId = useCallback(
+    (upiId: string) => {
+      saveUpiId(upiId);
+      setSavedUpiId(upiId);
+      showToast('UPI ID saved!', 'success');
+    },
+    [showToast]
+  );
+
   const claimedToday = hasClaimedToday(state);
   const spunToday = hasSpunToday(state);
+  const shareRewardClaimed = hasClaimedShareRewardToday(lastShareRewardDate);
   const bonusReady = !claimedToday;
   const spinReady = !spunToday;
   const activeStreak = getCurrentActiveStreak(state);
@@ -262,6 +311,8 @@ export default function App() {
             bonusReady={bonusReady}
             spinReady={spinReady}
             streakCount={activeStreak}
+            shareRewardClaimed={shareRewardClaimed}
+            onClaimShareReward={handleClaimShareReward}
             onNavigate={handleNavigate}
             onCopied={handleCopiedLink}
             onShareFeedback={handleShareFeedback}
@@ -289,10 +340,12 @@ export default function App() {
           />
         )}
 
-        {activeTab === 'recharge' && (
-          <RechargeView
+        {activeTab === 'withdraw' && (
+          <WithdrawView
             coins={state.coins}
-            onTierTap={handleShareFeedback}
+            savedUpiId={savedUpiId}
+            onSaveUpiId={handleSaveUpiId}
+            onFeedback={handleShareFeedback}
             onTap={handleTap}
           />
         )}
@@ -301,6 +354,8 @@ export default function App() {
           <LeaderboardView
             playerName={state.playerName}
             coins={state.coins}
+            shareRewardClaimed={shareRewardClaimed}
+            onClaimShareReward={handleClaimShareReward}
             onSaveName={handleSavePlayerName}
             onCopied={handleCopiedLink}
             onShareFeedback={handleShareFeedback}

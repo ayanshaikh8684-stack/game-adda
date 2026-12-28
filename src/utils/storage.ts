@@ -1,4 +1,6 @@
 const STORAGE_KEY = 'game_adda_state_v1';
+export const SHARE_REWARD_DATE_KEY = 'kamaoAddaLastShareRewardDate';
+export const UPI_ID_STORAGE_KEY = 'kamaoAddaUpiId';
 export const STARTING_COINS = 100;
 
 export interface PlayerState {
@@ -126,6 +128,46 @@ export function loadPlayerState(): PlayerState {
 export function savePlayerState(state: PlayerState): void {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    // Ignore storage quota or private browsing errors gracefully
+  }
+}
+
+export function loadLastShareRewardDate(): string | null {
+  try {
+    return window.localStorage.getItem(SHARE_REWARD_DATE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveLastShareRewardDate(dateKey: string): void {
+  try {
+    window.localStorage.setItem(SHARE_REWARD_DATE_KEY, dateKey);
+  } catch {
+    // Ignore storage quota or private browsing errors gracefully
+  }
+}
+
+export function hasClaimedShareRewardToday(lastShareDate: string | null): boolean {
+  return lastShareDate === getLocalDateKey();
+}
+
+export function loadSavedUpiId(): string {
+  try {
+    return window.localStorage.getItem(UPI_ID_STORAGE_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function saveUpiId(upiId: string): void {
+  try {
+    if (upiId.trim()) {
+      window.localStorage.setItem(UPI_ID_STORAGE_KEY, upiId.trim());
+    } else {
+      window.localStorage.removeItem(UPI_ID_STORAGE_KEY);
+    }
   } catch {
     // Ignore storage quota or private browsing errors gracefully
   }

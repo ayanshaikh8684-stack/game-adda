@@ -3,13 +3,15 @@ import { GAMES, REWARD_NOTICE_TEXT } from '../data/games';
 import { GameArtwork } from './GameArtwork';
 import { ShareCard } from './ShareCard';
 
-export type TabKey = 'home' | 'bonus' | 'spin' | 'recharge' | 'leaderboard';
+export type TabKey = 'home' | 'bonus' | 'spin' | 'withdraw' | 'leaderboard';
 
 interface HomeViewProps {
   playerName: string;
   bonusReady: boolean;
   spinReady: boolean;
   streakCount: number;
+  shareRewardClaimed: boolean;
+  onClaimShareReward: () => boolean;
   onNavigate: (tab: TabKey) => void;
   onCopied: () => void;
   onShareFeedback: (message: string, tone?: 'success' | 'info' | 'coin') => void;
@@ -21,6 +23,8 @@ export function HomeView({
   bonusReady,
   spinReady,
   streakCount,
+  shareRewardClaimed,
+  onClaimShareReward,
   onNavigate,
   onCopied,
   onShareFeedback,
@@ -206,7 +210,13 @@ export function HomeView({
       </div>
 
       {/* Share Section */}
-      <ShareCard onCopied={onCopied} onShareFeedback={onShareFeedback} onTap={onTap} />
+      <ShareCard
+        shareRewardClaimed={shareRewardClaimed}
+        onClaimShareReward={onClaimShareReward}
+        onCopied={onCopied}
+        onShareFeedback={onShareFeedback}
+        onTap={onTap}
+      />
     </div>
   );
 }

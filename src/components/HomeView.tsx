@@ -118,7 +118,7 @@ export function HomeView({
             Featured Games
           </h2>
           <span className="text-xs font-medium text-slate-400 tabular-nums">
-            6 live games
+            8 live games
           </span>
         </div>
 

@@ -139,7 +139,7 @@ export function ShareCard({
               Invite friends to Kamao Adda
             </h3>
             <p className="text-sm text-slate-300">
-              Share all 6 games with your squad using Share, Copy Link, or WhatsApp.
+              Share all 8 games with your squad using Share, Copy Link, or WhatsApp.
             </p>
           </div>
 

@@ -16,6 +16,10 @@ export function GameArtwork({ gameId }: GameArtworkProps) {
       return <TeerPaheliArt />;
     case 'cricket':
       return <CricketArt />;
+    case 'power-wash-clean':
+      return <PowerWashCleanArt />;
+    case 'nuts-and-bolts':
+      return <NutsAndBoltsArt />;
     default:
       return null;
   }
@@ -904,6 +908,296 @@ function CricketArt() {
         <path d="M-14 -16 Q2 -4 18 10" fill="none" stroke="#fecaca" strokeWidth="1.4" strokeDasharray="3 3" opacity="0.8" />
         {/* Gloss specular */}
         <ellipse cx="-7" cy="-9" rx="7" ry="4" fill="#ffffff" opacity="0.65" transform="rotate(-28 -7 -9)" />
+      </g>
+    </svg>
+  );
+}
+
+function PowerWashCleanArt() {
+  return (
+    <svg
+      viewBox="0 0 400 240"
+      preserveAspectRatio="xMidYMid slice"
+      className="h-full w-full"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="pw-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#0284c7" />
+          <stop offset="55%" stopColor="#0369a1" />
+          <stop offset="100%" stopColor="#0c2f4f" />
+        </linearGradient>
+        <linearGradient id="pw-dirty" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#786c52" />
+          <stop offset="55%" stopColor="#5c5139" />
+          <stop offset="100%" stopColor="#3c3424" />
+        </linearGradient>
+        <linearGradient id="pw-clean" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#f0f9ff" />
+          <stop offset="55%" stopColor="#bae6fd" />
+          <stop offset="100%" stopColor="#38bdf8" />
+        </linearGradient>
+        <linearGradient id="pw-jet" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.98" />
+          <stop offset="48%" stopColor="#7dd3fc" stopOpacity="0.82" />
+          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.08" />
+        </linearGradient>
+        <linearGradient id="pw-nozzle" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stopColor="#94a3b8" />
+          <stop offset="45%" stopColor="#e2e8f0" />
+          <stop offset="100%" stopColor="#334155" />
+        </linearGradient>
+        <linearGradient id="pw-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fef08a" />
+          <stop offset="55%" stopColor="#f59e0b" />
+          <stop offset="100%" stopColor="#92400e" />
+        </linearGradient>
+        <radialGradient id="pw-bubble" cx="35%" cy="30%" r="65%">
+          <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+          <stop offset="55%" stopColor="#e0f2fe" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#38bdf8" stopOpacity="0.72" />
+        </radialGradient>
+        <filter id="pw-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="6" floodColor="#041e38" floodOpacity="0.55" />
+        </filter>
+      </defs>
+
+      {/* Background */}
+      <rect width="400" height="240" fill="url(#pw-bg)" />
+
+      {/* Half-dirty Patio Surface (Bottom Left) */}
+      <polygon points="0,126 196,62 184,240 0,240" fill="url(#pw-dirty)" />
+      {/* Dirty Tile Lines */}
+      <g stroke="#2c2416" strokeWidth="2.5" opacity="0.55">
+        <line x1="0" y1="168" x2="190" y2="112" />
+        <line x1="0" y1="212" x2="188" y2="162" />
+        <line x1="64" y1="106" x2="46" y2="240" />
+        <line x1="132" y1="84" x2="118" y2="240" />
+      </g>
+      {/* Moss & Mud Grime Blobs */}
+      <g opacity="0.6">
+        <ellipse cx="42" cy="186" rx="26" ry="12" fill="#3f6212" />
+        <ellipse cx="118" cy="152" rx="30" ry="14" fill="#422006" />
+        <ellipse cx="86" cy="212" rx="34" ry="12" fill="#365314" />
+        <ellipse cx="148" cy="202" rx="22" ry="10" fill="#451a03" />
+      </g>
+
+      {/* Half-shiny Clean Patio Surface (Bottom Right) */}
+      <polygon points="196,62 400,26 400,240 184,240" fill="url(#pw-clean)" />
+      {/* Clean Tile Grid */}
+      <g stroke="#ffffff" strokeWidth="2.5" opacity="0.8">
+        <line x1="190" y1="112" x2="400" y2="82" />
+        <line x1="188" y1="162" x2="400" y2="142" />
+        <line x1="186" y1="212" x2="400" y2="202" />
+        <line x1="258" y1="51" x2="262" y2="240" />
+        <line x1="334" y1="38" x2="344" y2="240" />
+      </g>
+      {/* Glossy Clean Shine Streaks */}
+      <polygon points="240,56 286,48 250,240 202,240" fill="#ffffff" opacity="0.32" />
+      <polygon points="322,40 356,34 334,240 300,240" fill="#ffffff" opacity="0.22" />
+
+      {/* Crisp Clean/Dirty Division Glow */}
+      <line x1="196" y1="62" x2="184" y2="240" stroke="#ffffff" strokeWidth="3.5" opacity="0.85" />
+
+      {/* High-Pressure Water Jet Fan */}
+      <polygon points="122,74 238,144 170,186" fill="url(#pw-jet)" />
+      <g stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.9">
+        <line x1="122" y1="74" x2="218" y2="152" />
+        <line x1="122" y1="74" x2="196" y2="168" opacity="0.75" />
+        <line x1="122" y1="74" x2="226" y2="132" opacity="0.75" />
+      </g>
+
+      {/* Pressure Washer Wand & Brass Nozzle */}
+      <g transform="translate(88 52) rotate(32)" filter="url(#pw-shadow)">
+        <rect x="-86" y="-12" width="44" height="24" rx="6" fill="#0f172a" />
+        <rect x="-42" y="-7" width="66" height="14" rx="3" fill="url(#pw-nozzle)" />
+        {/* Brass Quick-Connect Collar & Tip */}
+        <rect x="20" y="-10" width="14" height="20" rx="3" fill="url(#pw-brass)" />
+        <polygon points="34,-8 46,-5 46,5 34,8" fill="url(#pw-brass)" />
+        <line x1="-38" y1="-3" x2="18" y2="-3" stroke="#ffffff" strokeWidth="2" opacity="0.7" />
+      </g>
+
+      {/* Glossy Foam Bubbles & Spray Droplets */}
+      <g filter="url(#pw-shadow)">
+        <circle cx="196" cy="154" r="19" fill="url(#pw-bubble)" />
+        <circle cx="222" cy="168" r="13" fill="url(#pw-bubble)" />
+        <circle cx="174" cy="178" r="14" fill="url(#pw-bubble)" />
+        <circle cx="236" cy="136" r="10" fill="url(#pw-bubble)" />
+        <circle cx="152" cy="144" r="8" fill="url(#pw-bubble)" />
+        <circle cx="256" cy="156" r="7" fill="url(#pw-bubble)" />
+        <circle cx="188" cy="128" r="6" fill="#ffffff" opacity="0.9" />
+      </g>
+
+      {/* Bubble Specular Dots */}
+      <g fill="#ffffff">
+        <circle cx="190" cy="147" r="4" opacity="0.95" />
+        <circle cx="218" cy="163" r="3" opacity="0.9" />
+        <circle cx="169" cy="173" r="3" opacity="0.9" />
+      </g>
+
+      {/* Sparkling Shine Stars on Clean Surface */}
+      <g fill="#ffffff">
+        <path d="M294 94 L298 106 L310 110 L298 114 L294 126 L290 114 L278 110 L290 106 Z" />
+        <path d="M348 158 L351 167 L360 170 L351 173 L348 182 L345 173 L336 170 L345 167 Z" opacity="0.92" />
+        <path d="M256 196 L258 202 L264 204 L258 206 L256 212 L254 206 L248 204 L254 202 Z" opacity="0.85" />
+        <circle cx="326" cy="74" r="3" opacity="0.85" />
+        <circle cx="366" cy="112" r="2.5" opacity="0.85" />
+      </g>
+    </svg>
+  );
+}
+
+function NutsAndBoltsArt() {
+  return (
+    <svg
+      viewBox="0 0 400 240"
+      preserveAspectRatio="xMidYMid slice"
+      className="h-full w-full"
+      aria-hidden="true"
+    >
+      <defs>
+        <radialGradient id="nb-bg" cx="50%" cy="42%" r="72%">
+          <stop offset="0%" stopColor="#6366f1" />
+          <stop offset="52%" stopColor="#26294b" />
+          <stop offset="100%" stopColor="#0f1224" />
+        </radialGradient>
+        <linearGradient id="nb-wood" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#c27a3a" />
+          <stop offset="55%" stopColor="#8f4f1e" />
+          <stop offset="100%" stopColor="#52290c" />
+        </linearGradient>
+        <linearGradient id="nb-plate-red" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fb7185" />
+          <stop offset="100%" stopColor="#be123c" />
+        </linearGradient>
+        <linearGradient id="nb-plate-teal" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#2dd4bf" />
+          <stop offset="100%" stopColor="#0f766e" />
+        </linearGradient>
+        <linearGradient id="nb-plate-amber" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fde047" />
+          <stop offset="100%" stopColor="#d97706" />
+        </linearGradient>
+        <linearGradient id="nb-chrome" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#ffffff" />
+          <stop offset="35%" stopColor="#cbd5e1" />
+          <stop offset="70%" stopColor="#64748b" />
+          <stop offset="100%" stopColor="#e2e8f0" />
+        </linearGradient>
+        <linearGradient id="nb-brass" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#fef08a" />
+          <stop offset="50%" stopColor="#eab308" />
+          <stop offset="100%" stopColor="#854d0e" />
+        </linearGradient>
+        <filter id="nb-shadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="6" floodColor="#090b18" floodOpacity="0.62" />
+        </filter>
+      </defs>
+
+      {/* Background */}
+      <rect width="400" height="240" fill="url(#nb-bg)" />
+
+      {/* Workshop Wooden Puzzle Board */}
+      <g transform="translate(184 128) rotate(-4)" filter="url(#nb-shadow)">
+        <rect x="-138" y="-86" width="276" height="172" rx="18" fill="#3a1c08" transform="translate(0 10)" />
+        <rect x="-138" y="-86" width="276" height="172" rx="18" fill="url(#nb-wood)" stroke="#e0a96d" strokeWidth="2.5" />
+        {/* Wood grain subtle lines */}
+        <g stroke="#6b3712" strokeWidth="2" opacity="0.35">
+          <line x1="-126" y1="-54" x2="126" y2="-54" />
+          <line x1="-126" y1="-18" x2="126" y2="-18" />
+          <line x1="-126" y1="22" x2="126" y2="22" />
+          <line x1="-126" y1="58" x2="126" y2="58" />
+        </g>
+
+        {/* Empty threaded hole slots */}
+        <g fill="#231004" stroke="#d4a373" strokeWidth="1.5">
+          <circle cx="-106" cy="-54" r="10" />
+          <circle cx="106" cy="-54" r="10" />
+          <circle cx="-106" cy="54" r="10" />
+          <circle cx="106" cy="54" r="10" />
+        </g>
+
+        {/* Coloured Metal Plate 1 (Amber diagonal) */}
+        <g transform="translate(-14 14) rotate(22)" filter="url(#nb-shadow)">
+          <rect x="-78" y="-22" width="156" height="44" rx="22" fill="url(#nb-plate-amber)" stroke="#fef9c3" strokeWidth="2" />
+          <circle cx="-54" cy="0" r="8" fill="#451a03" />
+          <circle cx="54" cy="0" r="8" fill="#451a03" />
+        </g>
+
+        {/* Coloured Metal Plate 2 (Teal horizontal) */}
+        <g transform="translate(-12 -24) rotate(-14)" filter="url(#nb-shadow)">
+          <rect x="-86" y="-22" width="172" height="44" rx="22" fill="url(#nb-plate-teal)" stroke="#ccfbf1" strokeWidth="2" />
+          <circle cx="-62" cy="0" r="8.5" fill="#042f2e" />
+          <circle cx="0" cy="0" r="8.5" fill="#042f2e" />
+          <circle cx="62" cy="0" r="8.5" fill="#042f2e" />
+        </g>
+
+        {/* Coloured Metal Plate 3 (Coral vertical-angled) */}
+        <g transform="translate(26 4) rotate(-52)" filter="url(#nb-shadow)">
+          <rect x="-68" y="-20" width="136" height="40" rx="20" fill="url(#nb-plate-red)" stroke="#ffe4e6" strokeWidth="2" />
+          <circle cx="-46" cy="0" r="8" fill="#4c0519" />
+          <circle cx="46" cy="0" r="8" fill="#4c0519" />
+        </g>
+      </g>
+
+      {/* Big 3D Threaded Brass Bolt (Top Left) */}
+      <g transform="translate(78 72) rotate(-26)" filter="url(#nb-shadow)">
+        {/* Shaft + Threads */}
+        <rect x="-12" y="-8" width="24" height="58" rx="4" fill="#92400e" />
+        <g stroke="#fde047" strokeWidth="3.5" strokeLinecap="round">
+          <line x1="-13" y1="4" x2="13" y2="10" />
+          <line x1="-13" y1="15" x2="13" y2="21" />
+          <line x1="-13" y1="26" x2="13" y2="32" />
+          <line x1="-13" y1="37" x2="13" y2="43" />
+        </g>
+        {/* Hex Head */}
+        <polygon points="0,-28 24,-14 24,2 0,14 -24,2 -24,-14" fill="url(#nb-brass)" stroke="#fef9c3" strokeWidth="1.5" />
+        <ellipse cx="-6" cy="-10" rx="9" ry="4" fill="#ffffff" opacity="0.45" />
+      </g>
+
+      {/* Shiny 3D Chrome Hex Nut (Bottom Left) */}
+      <g transform="translate(120 172)" filter="url(#nb-shadow)">
+        <polygon points="0,-24 23,-11 23,11 0,24 -23,11 -23,-11" fill="#475569" transform="translate(0 7)" />
+        <polygon points="0,-24 23,-11 23,11 0,24 -23,11 -23,-11" fill="url(#nb-chrome)" stroke="#ffffff" strokeWidth="1.5" />
+        <circle cx="0" cy="0" r="10.5" fill="#1e293b" stroke="#94a3b8" strokeWidth="2" />
+        <path d="M-8 -4 A9 9 0 0 1 8 -4" stroke="#e2e8f0" strokeWidth="1.5" fill="none" opacity="0.5" />
+      </g>
+
+      {/* Fastened Slotted Screw Heads on Plates */}
+      <g filter="url(#nb-shadow)">
+        <g transform="translate(168 106)">
+          <circle cx="0" cy="0" r="14" fill="url(#nb-chrome)" stroke="#ffffff" strokeWidth="1.5" />
+          <line x1="-8" y1="-4" x2="8" y2="4" stroke="#334155" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+        <g transform="translate(226 144)">
+          <circle cx="0" cy="0" r="14" fill="url(#nb-brass)" stroke="#fef9c3" strokeWidth="1.5" />
+          <line x1="-7" y1="5" x2="7" y2="-5" stroke="#451a03" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+      </g>
+
+      {/* Shiny Chrome Open-End Wrench (Right Foreground) */}
+      <g transform="translate(310 122) rotate(32)" filter="url(#nb-shadow)">
+        {/* Wrench Shaft */}
+        <rect x="-13" y="-68" width="26" height="148" rx="10" fill="url(#nb-chrome)" stroke="#ffffff" strokeWidth="1.5" />
+        <rect x="-4" y="-50" width="8" height="110" rx="4" fill="#475569" opacity="0.45" />
+        {/* Top Open Jaw */}
+        <path
+          d="M-26 -80 A28 28 0 1 1 26 -80 L14 -58 L8 -74 L-8 -74 L-14 -58 Z"
+          fill="url(#nb-chrome)"
+          stroke="#ffffff"
+          strokeWidth="1.5"
+        />
+        {/* Bottom Ring Jaw */}
+        <circle cx="0" cy="82" r="24" fill="url(#nb-chrome)" stroke="#ffffff" strokeWidth="1.5" />
+        <polygon points="0,70 11,76 11,88 0,94 -11,88 -11,76" fill="#1e293b" />
+        {/* Metallic Glint */}
+        <path d="M-8 -44 L-8 46" stroke="#ffffff" strokeWidth="2.5" strokeLinecap="round" opacity="0.7" />
+      </g>
+
+      {/* Crisp Specular Sparkles */}
+      <g fill="#ffffff">
+        <path d="M168 48 L171 56 L179 59 L171 62 L168 70 L165 62 L157 59 L165 56 Z" opacity="0.9" />
+        <path d="M300 54 L302 60 L308 62 L302 64 L300 70 L298 64 L292 62 L298 60 Z" opacity="0.85" />
       </g>
     </svg>
   );

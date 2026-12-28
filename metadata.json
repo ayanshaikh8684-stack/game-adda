@@ -1,6 +1,6 @@
 {
   "name": "Kamao Adda",
-  "description": "One vibrant hub for Fruit Cut, Ludo Khelo, Sheep Battle, Rang Dhamaka, Teer Paheli, and Cricket with daily login streaks, a coin spin wheel, UPI withdrawal rewards, and a local leaderboard.",
+  "description": "One vibrant hub for 8 free games including Fruit Cut, Ludo Khelo, Sheep Battle, Rang Dhamaka, Teer Paheli, Cricket, Power Wash Clean, and Nuts and Bolts with daily login streaks, a coin spin wheel, UPI withdrawal rewards, and a local leaderboard.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

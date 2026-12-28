@@ -85,6 +85,30 @@ export const GAMES: GameItem[] = [
     accentGlow: 'shadow-teal-500/30',
     buttonBg: 'bg-gradient-to-b from-sky-300 via-cyan-400 to-teal-400 text-slate-950 shadow-cyan-600/40',
   },
+  {
+    id: 'power-wash-clean',
+    title: 'Power Wash Clean',
+    emoji: '💦',
+    tagline: 'Blast away grime and make every tile sparkle spotless.',
+    genre: 'Satisfying',
+    url: 'https://www.playdrop.ai/@amber-panda-49492/power-wash-clean',
+    gradient: 'from-sky-500 via-cyan-500 to-blue-700',
+    cardDeckBg: 'from-[#062a47] to-[#04182b]',
+    accentGlow: 'shadow-sky-500/30',
+    buttonBg: 'bg-gradient-to-b from-sky-300 via-cyan-400 to-sky-500 text-slate-950 shadow-sky-600/40',
+  },
+  {
+    id: 'nuts-and-bolts',
+    title: 'Nuts and Bolts',
+    emoji: '🔩',
+    tagline: 'Unscrew clever plates and sort every shiny bolt into place.',
+    genre: 'Puzzle',
+    url: 'https://www.playdrop.ai/@amber-panda-49492/nuts-and-bolts',
+    gradient: 'from-indigo-600 via-slate-700 to-amber-600',
+    cardDeckBg: 'from-[#221d38] to-[#121024]',
+    accentGlow: 'shadow-indigo-500/30',
+    buttonBg: 'bg-gradient-to-b from-amber-300 via-yellow-400 to-amber-500 text-slate-950 shadow-amber-600/40',
+  },
 ];
 
 export interface StreakReward {
@@ -185,7 +209,7 @@ export const PUBLIC_HUB_URL = 'https://www.playdrop.ai/@amber-panda-49492/game-a
 export const SHARE_REWARD_COINS = 50;
 
 export const WHATSAPP_SHARE_TEXT =
-  `🎮 Play Kamao Adda — 6 free games, daily coins & UPI withdrawal rewards! 👉 ${PUBLIC_HUB_URL}`;
+  `🎮 Play Kamao Adda — 8 free games, daily coins & UPI withdrawal rewards! 👉 ${PUBLIC_HUB_URL}`;
 
 export function getWhatsAppShareUrl(): string {
   return `https://api.whatsapp.com/send?text=${encodeURIComponent(WHATSAPP_SHARE_TEXT)}`;

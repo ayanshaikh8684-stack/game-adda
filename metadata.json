@@ -1,0 +1,6 @@
+{
+  "name": "Game Adda",
+  "description": "One vibrant hub for Fruit Cut, Ludo Khelo, Sheep Battle, Rang Dhamaka, and Teer Paheli with daily login streaks, a coin spin wheel, and a local leaderboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
